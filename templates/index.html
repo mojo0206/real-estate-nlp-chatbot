@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assist</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <main class="chat-container">
+
+        <!-- HEADER -->
+        <header class="chat-header">
+
+            <div class="header-icon">🤖</div>
+
+            <div class="header-details">
+                <h1>Assist</h1>
+            </div>
+
+        </header>
+
+
+        <!-- CHAT AREA -->
+        <section class="chat-box" id="chat-box">
+
+            <div class="message-row bot-row">
+
+                <div class="message-avatar">🤖</div>
+
+                <div class="message bot-message">
+                    Hello! I'm AI Assist. How can I help you today?
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MESSAGE INPUT -->
+        <form class="chat-input" id="chat-form">
+
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Type your message..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="send-btn" aria-label="Send message">
+                <span>➤</span>
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
