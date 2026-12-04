@@ -1,6 +1,8 @@
 fastapi
 uvicorn
-nltk
+spacy
 scikit-learn
 numpy
 jinja2
+pymupdf
+sentence-transformers
