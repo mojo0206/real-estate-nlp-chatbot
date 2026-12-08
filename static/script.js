@@ -5,6 +5,16 @@ const chatForm = document.getElementById("chat-form");
 const sendButton = document.getElementById("send-btn");
 
 
+function formatTime(date) {
+    return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+}
+
+const welcomeTime = document.getElementById("welcome-time");
+if (welcomeTime) {
+    welcomeTime.textContent = formatTime(new Date());
+}
+
+
 function addMessage(message, className, source = null) {
 
     const row = document.createElement("div");
@@ -28,21 +38,34 @@ function addMessage(message, className, source = null) {
     const bubble = document.createElement("div");
 
     bubble.classList.add("message", className);
-    bubble.textContent = message;
+    bubble.textContent = String(message ?? "").trim().replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
 
-    row.appendChild(avatar);
-    row.appendChild(bubble);
+    const stack = document.createElement("div");
+    stack.classList.add("message-stack");
+    stack.appendChild(bubble);
 
-    chatBox.appendChild(row);
+    const meta = document.createElement("div");
+    meta.classList.add("message-meta");
+
+    const time = document.createElement("time");
+    time.classList.add("message-time");
+    time.textContent = formatTime(new Date());
+    meta.appendChild(time);
 
     if (isBot && source) {
-        const sourceElement = document.createElement("div");
-
+        const sourceElement = document.createElement("span");
         sourceElement.classList.add("message-source");
-        sourceElement.textContent = "Source: " + source;
-
-        chatBox.appendChild(sourceElement);
+        sourceElement.textContent = "📄 " + source;
+        sourceElement.title = "Source: " + source;
+        meta.appendChild(sourceElement);
     }
+
+    stack.appendChild(meta);
+
+    row.appendChild(avatar);
+    row.appendChild(stack);
+
+    chatBox.appendChild(row);
 
     chatBox.scrollTop = chatBox.scrollHeight;
 }
