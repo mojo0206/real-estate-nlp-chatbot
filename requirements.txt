@@ -1,8 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+
 fastapi
 uvicorn
 spacy
 scikit-learn
-numpy
+numpy<2
 jinja2
 pymupdf
-sentence-transformers
+sentence-transformers==3.4.1
+torch==2.5.1+cpu
